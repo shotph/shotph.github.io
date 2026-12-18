@@ -1,2 +1,14 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /legacy-admin
+Disallow: /portal
+Disallow: /portal.html
+Disallow: /session
+Disallow: /session.html
+Disallow: /s/
+Disallow: /api/
+
+Sitemap: https://shotph.github.io/sitemap.xml
