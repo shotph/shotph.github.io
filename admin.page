@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#171b17">
+<title>لوحة إدارة شوت | Shot PhotoGraphy</title>
+<link rel="icon" href="/img/shot-logo.webp" type="image/webp">
+<link rel="stylesheet" href="/style.css?v=20261216v">
+<link rel="stylesheet" href="/portal.css?v=20261218b">
+<script type="module" src="/admin.js?v=20261218b"></script>
+</head>
+<body class="portal-shell">
+<a class="skip" href="#main">تخطّي للمحتوى</a>
+<header class="header"><div class="wrap bar">
+  <a class="brand" href="/" aria-label="Shot PhotoGraphy - Ahmed M Farid">
+    <span class="brand-box official-mark" aria-hidden="true"><img src="/img/shot-logo.webp" width="72" height="42" alt=""></span>
+    <span class="brand-type" dir="ltr"><b>Shot PhotoGraphy</b><small>Ahmed M Farid</small></span>
+  </a>
+  <nav>
+    <a class="pill outline" href="/">الرئيسية <span aria-hidden="true">↖</span></a>
+    <button id="logout" type="button" class="pill outline" hidden>خروج</button>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap portal-page">
+  <p class="location-tag"><span></span> دسوق، كفر الشيخ</p>
+  <div id="checking" class="notice" role="status">بنفتح لوحة الإدارة…</div>
+
+  <section class="login-layout" id="login-panel" hidden>
+    <div class="login-copy">
+      <p class="eyebrow" dir="ltr">OWNER / DELIVERY DESK</p>
+      <h1>لوحة الإدارة</h1>
+      <p class="lead">دخول أحمد بس. العملاء بيدخلوا من اللينك اللي بيوصلهم.</p>
+    </div>
+    <form class="form-card login-form" id="login-form">
+      <h2>دخول الإدارة</h2>
+      <label>اسم المستخدم<input name="username" type="text" required maxlength="48" autocomplete="username" autocapitalize="off" spellcheck="false" dir="ltr"></label>
+      <label>كلمة السر<input name="password" type="password" required maxlength="160" autocomplete="current-password" dir="ltr"></label>
+      <button class="pill primary" type="submit">دخول <span aria-hidden="true">↙</span></button>
+      <p class="message" id="login-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="owner-panel" hidden>
+    <div class="section-title">
+      <div><p class="eyebrow" dir="ltr">OWNER / DELIVERY DESK</p><h1 class="page-h1">لوحة إدارة شوت</h1></div>
+      <p id="totals" class="totals-line"></p>
+    </div>
+    <p class="notice" id="capacity" role="status" hidden></p>
+
+    <div class="steps">
+
+      <section class="form-card step-card" id="step-1">
+        <header class="step-head">
+          <span class="step-num" aria-hidden="true">١</span>
+          <div>
+            <h2>العمل والباسورد</h2>
+            <p class="step-hint">هنا بتعمل العمل وبيطلع الباسورد. مفيش رفع في الخطوة دي.</p>
+          </div>
+        </header>
+        <form id="job-form">
+          <label>العميل
+            <select name="clientId" id="client-select">
+              <option value="">＋ عميل جديد</option>
+            </select>
+          </label>
+          <label id="client-name-row">اسم العميل الجديد<input name="clientName" maxlength="90" autocomplete="off" placeholder="مثلاً: محمد سعيد"></label>
+          <label>اسم العمل<input name="title" required maxlength="90" autocomplete="off" placeholder="مثلاً: فرح محمد وسارة"></label>
+          <label>نوع العمل
+            <select name="kind" required>
+              <option value="تجاري">تجاري</option>
+              <option value="مناسبات">مناسبات</option>
+              <option value="ميديا">ميديا</option>
+              <option value="أفراح">أفراح</option>
+              <option value="يوم كامل">يوم كامل</option>
+            </select>
+          </label>
+          <label>تاريخ التصوير<input name="date" type="date" required></label>
+          <button class="pill primary" type="submit">اعمل العمل والباسورد</button>
+          <p class="message" id="job-msg" role="status"></p>
+        </form>
+
+        <div id="job-result" class="notice secret-card" hidden>
+          <p class="eyebrow" dir="ltr">JOB CREATED</p>
+          <p id="job-result-title"></p>
+          <p>اسم المستخدم: <output id="new-username" class="code" dir="ltr"></output></p>
+          <p id="new-password-row">الباسورد: <output id="new-password" class="code" dir="ltr"></output></p>
+          <p class="step-hint" id="job-result-note"></p>
+          <div class="row-actions">
+            <button type="button" class="pill outline" id="copy-creds">انسخ بيانات العميل</button>
+            <button type="button" class="pill primary" id="goto-upload">التالي: ارفع الجلسة <span aria-hidden="true">↙</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-card step-card" id="step-2">
+        <header class="step-head">
+          <span class="step-num" aria-hidden="true">٢</span>
+          <div>
+            <h2>الرفع والجلسة</h2>
+            <p class="step-hint">بتختار العمل الموجود، وكل رفعة تبقى جلسة بلينك لوحدها. العميل اللي راجع بترفع على نفس عمله.</p>
+          </div>
+        </header>
+        <form id="upload-form">
+          <label>اختار العمل
+            <select name="jobId" id="job-select" required></select>
+          </label>
+          <p class="job-pick-info" id="job-pick-info"></p>
+          <label>اسم الجلسة <small>(اختياري)</small><input name="label" maxlength="60" placeholder="مثلاً: جلسة القاعة"></label>
+          <label>الصور أو أرشيف مضغوط
+            <small>(ZIP، RAR، 7Z، TAR.GZ، أو صور منفصلة)</small>
+            <input name="files" id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,.zip,.rar,.7z,.tar,.gz,.tgz,.bz2">
+          </label>
+          <button class="pill primary" type="submit">ارفع الجلسة</button>
+          <progress id="upload-progress" max="100" value="0" hidden></progress>
+          <p class="message" id="upload-msg" role="status"></p>
+        </form>
+
+        <div id="upload-result" class="notice" hidden>
+          <p class="eyebrow" dir="ltr">SESSION READY</p>
+          <p id="upload-result-summary"></p>
+          <p>لينك العميل: <a id="session-link" class="code" dir="ltr" target="_blank" rel="noopener"></a></p>
+          <div class="row-actions">
+            <button type="button" class="pill primary" id="copy-link">انسخ اللينك</button>
+            <button type="button" class="pill outline" id="copy-send">انسخ الرسالة للعميل</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section id="jobs-section">
+      <div class="section-title">
+        <div><p class="eyebrow" dir="ltr">JOBS</p><h2>الأعمال</h2></div>
+        <p class="step-hint">عداد الصور وعداد الرفعات على كل عمل.</p>
+      </div>
+      <div id="jobs-list" class="job-list"></div>
+    </section>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><span dir="ltr">Shot PhotoGraphy - Ahmed M Farid</span><a href="/#booking">الحجز <span aria-hidden="true">↖</span></a></div></footer>
+</body>
+</html>

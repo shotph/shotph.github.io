@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#171b17">
+<title>صورك | Shot PhotoGraphy</title>
+<link rel="icon" href="/img/shot-logo.webp" type="image/webp">
+<link rel="stylesheet" href="/style.css?v=20261216v">
+<link rel="stylesheet" href="/portal.css?v=20261218b">
+<script type="module" src="/session.js?v=20261218b"></script>
+</head>
+<body class="portal-shell">
+<a class="skip" href="#main">تخطّي للمحتوى</a>
+<header class="header"><div class="wrap bar">
+  <span class="brand" aria-label="Shot PhotoGraphy - Ahmed M Farid">
+    <span class="brand-box official-mark" aria-hidden="true"><img src="/img/shot-logo.webp" width="72" height="42" alt=""></span>
+    <span class="brand-type" dir="ltr"><b>Shot PhotoGraphy</b><small>Ahmed M Farid</small></span>
+  </span>
+  <nav><a class="pill outline" href="https://shotph.github.io/">موقع شوت <span aria-hidden="true">↖</span></a></nav>
+</div></header>
+
+<main id="main" class="wrap portal-page session-page">
+  <p class="location-tag"><span></span> دسوق، كفر الشيخ</p>
+  <div id="checking" class="notice" role="status">بنفتح الجلسة…</div>
+
+  <section id="missing" hidden>
+    <div class="section-title"><div><p class="eyebrow" dir="ltr">PRIVATE / CLIENT GALLERY</p><h1 class="page-h1">اللينك مش متاح</h1></div></div>
+    <p class="step-hint">اللينك ده مش موجود أو اتشال. كلّم أحمد على واتساب وهو يبعتلك لينك جديد.</p>
+  </section>
+
+  <section id="unlock" hidden>
+    <div class="session-hero">
+      <p class="eyebrow" dir="ltr">PRIVATE / CLIENT GALLERY</p>
+      <h1 id="unlock-title">صورك جاهزة</h1>
+      <p id="unlock-meta"></p>
+    </div>
+    <form class="form-card unlock-card" id="unlock-form">
+      <h2>ادخل الباسورد</h2>
+      <p class="step-hint">نفس الباسورد اللي استلمته من شوت.</p>
+      <label>الباسورد<input name="password" type="password" required maxlength="160" autocomplete="current-password" dir="ltr"></label>
+      <button class="pill primary" type="submit">افتح الصور <span aria-hidden="true">↙</span></button>
+      <p class="message" id="unlock-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="gallery" hidden>
+    <div class="session-hero">
+      <p class="eyebrow" dir="ltr">YOUR SESSION</p>
+      <h1 id="gallery-title"></h1>
+      <p id="gallery-meta"></p>
+    </div>
+    <div class="session-bar">
+      <span id="photo-count" class="chip kind"></span>
+      <a class="pill primary" id="download-all" href="#">نزّل كل صور العمل <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="session-photos" id="photos"></div>
+    <p class="step-hint" id="photos-note" hidden></p>
+  </section>
+</main>
+
+<dialog class="viewer" id="viewer">
+  <div class="viewer-inner">
+    <img id="viewer-img" alt="">
+    <div class="viewer-bar">
+      <button type="button" class="pill outline" id="viewer-prev">اللي قبلها</button>
+      <span id="viewer-index" dir="ltr"></span>
+      <a class="pill primary" id="viewer-save" href="#" download>نزّل الصورة</a>
+      <button type="button" class="pill outline" id="viewer-next">اللي بعدها</button>
+      <button type="button" class="pill outline" id="viewer-close">إغلاق</button>
+    </div>
+  </div>
+</dialog>
+
+<footer><div class="wrap foot"><span dir="ltr">Shot PhotoGraphy - Ahmed M Farid</span><a href="https://shotph.github.io/">الموقع <span aria-hidden="true">↖</span></a></div></footer>
+</body>
+</html>
