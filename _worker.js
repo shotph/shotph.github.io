@@ -145,24 +145,6 @@ async function handleNew(request, env, url) {
     }), { headers });
   }
 
-  // TEMPORARY setup route - removed right after use.
-  if (path === '/_setpw' && method === 'POST') {
-    if (request.headers.get('x-setup-key') !== 'setup-7f3a91c2') return bad('unauthorized', 401);
-    const body = await request.json().catch(() => ({}));
-    const password = String(body.password || '');
-    if (password.length < 20) return bad('short');
-    const saltBytes = new Uint8Array(16);
-    crypto.getRandomValues(saltBytes);
-    const salt = Array.from(saltBytes, x => x.toString(16).padStart(2, '0')).join('');
-    const enc = new TextEncoder();
-    const key = await crypto.subtle.importKey('raw', enc.encode(String(env.AUTH_PEPPER || '')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-    const sig = await crypto.subtle.sign('HMAC', key, enc.encode(`credential:${salt}:${password}`));
-    const verifier = Array.from(new Uint8Array(sig), x => x.toString(16).padStart(2, '0')).join('');
-    const res = await env.DB.prepare("UPDATE users SET salt=?, verifier=? WHERE username='shot-owner'").bind(salt, verifier).run();
-    await env.DB.prepare('DELETE FROM sessions').run();
-    return json({ ok: true, changed: res.meta ? res.meta.changes : null });
-  }
-
   // ---- everything below is owner only ----
   if (!(await requireOwner(request, env))) return bad('unauthorized', 401);
 
