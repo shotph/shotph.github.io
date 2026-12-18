@@ -195,3 +195,20 @@
 .section-page .section-title h1{font-size:clamp(26px,3vw,40px)}
 .section-page .section-title{margin-bottom:13px}
 .section-page .category-head h3{font-size:.95rem}
+
+/* hero: showcase beside the copy on wide screens, small and stacked on phones */
+@media(min-width:801px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:26px;align-items:center}
+ .hero-copy{padding:6px 0}
+ .hero .lead{max-width:38ch}
+ .hero-photo.hero-strip{height:100%;min-height:280px;max-height:380px;align-self:stretch;margin-inline:0;width:100%}
+ .hero-track{height:100%}
+ .hero-cell{aspect-ratio:auto;height:100%}
+}
+@media(max-width:800px){
+ .hero-photo.hero-strip{height:clamp(170px,26vw,230px);min-height:0}
+ .hero-cell{aspect-ratio:auto;height:100%}
+}
+@media(max-width:580px){
+ .hero-photo.hero-strip{height:clamp(150px,42vw,200px)}
+}
