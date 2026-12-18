@@ -7,15 +7,21 @@ form.addEventListener('submit',async e=>{
   e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;msg.classList.remove('bad');msg.textContent='بنسجّل طلب الحجز…';
   try{
     const payload=Object.fromEntries(new FormData(form));
+    let stored=null;
+    try{
+      const r=await fetch('https://shotphx.pages.dev/api/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const v=await r.json();
+      if(r.ok)stored=v.id;
+    }catch(_){stored=null;}
     if(/github\.io$/.test(location.hostname)){
       const txt=['طلب حجز من موقع Shot PhotoGraphy','الاسم: '+payload.name,'الموبايل: '+payload.phone,'نوع التصوير: '+payload.service,'اليوم: '+payload.date,payload.notes?'ملاحظات: '+payload.notes:''].filter(Boolean).join('\n');
+      msg.textContent=stored?'اتسجّل طلبك في لوحة الإدارة، وفتحنا واتساب كمان علشان تبعته لأحمد. ده مش تأكيد للميعاد.':'فتحنا واتساب علشان تبعت الطلب. ده مش تأكيد للميعاد.';
+      form.reset();btn.disabled=false;
       location.href='https://wa.me/201032796565?text='+encodeURIComponent(txt);
-      msg.textContent='فتحنا واتساب علشان تبعت الطلب. ده مش تأكيد للميعاد.';form.reset();btn.disabled=false;return;
+      return;
     }
-    const r=await fetch('https://shotphx.pages.dev/api/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    const v=await r.json();
-    if(!r.ok)throw new Error(v.error);
-    msg.textContent=`اتسجّل طلب الحجز برقم ${v.id}. ده مش تأكيد للميعاد.`;form.reset();
+    if(!stored)throw new Error('unavailable');
+    msg.textContent=`اتسجّل طلب الحجز برقم ${stored}. ده مش تأكيد للميعاد.`;form.reset();
   }catch(e){msg.classList.add('bad');msg.textContent=e.message==='invalid'?'راجع رقم الموبايل والتاريخ وحاول تاني.':e.message==='slow'?'استنى شوية قبل ما تبعت طلب تاني.':'مش قادرين نسجّل الطلب دلوقتي. جرّب تاني.';}
   finally{btn.disabled=false;}
 });
