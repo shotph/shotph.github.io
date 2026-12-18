@@ -91,7 +91,7 @@ async function createBooking(request, env) {
   await env.DB.prepare(
     "INSERT INTO bookings (id, created_at, service, client_name, phone, when_preferred, details, status) VALUES (?,?,?,?,?,?,?,'new')"
   ).bind(id, Math.floor(Date.now() / 1000), service, name, phone, date, notes).run();
-  return json({ ok: true }, 200, cors);
+  return json({ ok: true, id }, 200, cors);
 }
 
 async function requireOwner(request, env) {
