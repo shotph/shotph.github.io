@@ -207,8 +207,10 @@
 }
 @media(max-width:800px){
  .hero-photo.hero-strip{height:clamp(170px,26vw,230px);min-height:0}
+ .hero-track{height:100%}
  .hero-cell{aspect-ratio:auto;height:100%}
 }
 @media(max-width:580px){
  .hero-photo.hero-strip{height:clamp(150px,42vw,200px)}
+ .hero-photo.hero-strip figcaption{display:none}
 }
