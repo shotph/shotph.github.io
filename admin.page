@@ -9,7 +9,7 @@
 <link rel="icon" href="/img/shot-logo.webp" type="image/webp">
 <link rel="stylesheet" href="/style.css?v=20261216v">
 <link rel="stylesheet" href="/portal.css?v=20261218b">
-<script type="module" src="/admin.js?v=20261218b"></script>
+<script type="module" src="/admin.js?v=20261218c"></script>
 </head>
 <body class="portal-shell">
 <a class="skip" href="#main">تخطّي للمحتوى</a>
@@ -130,6 +130,16 @@
       </section>
 
     </div>
+
+    <section class="form-card" id="password-card">
+      <h2>تغيير الباسورد</h2>
+      <p class="step-hint">باسورد لوحة الإدارة. ٢٨ حرف على الأقل، ويستحسن من مدير كلمات السر.</p>
+      <form id="password-form">
+        <label>الباسورد الجديد<input name="password" type="password" required minlength="28" maxlength="128" autocomplete="new-password" dir="ltr"></label>
+        <button class="pill primary" type="submit">احفظ الباسورد</button>
+        <p class="message" id="password-msg" role="status"></p>
+      </form>
+    </section>
 
     <section id="jobs-section">
       <div class="section-title">

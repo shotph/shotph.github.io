@@ -57,7 +57,7 @@ async function boot() {
   if (!savedToken()) return show('login');
   try {
     const b = await newApi('bootstrap');
-    state.jobs = b.jobs; state.clients = b.clients; state.totals = b.totals;
+    state.jobs = b.jobs; state.clients = b.clients; state.totals = b.totals; state.ownerUsername = b.ownerUsername || '';
     show('owner');
     render();
     loadStorage();
@@ -416,6 +416,23 @@ $('#copy-send').addEventListener('click', ev => {
   const j = state.jobs.find(x => x.id === $('#job-select').value);
   const text = `صورك جاهزة على لينك شوت:\n${state.lastLink}\n\nادخل الباسورد اللي استلمته مننا وشوف الصور وحمّلها.`;
   copy(text, ev.currentTarget, 'اتنسخت');
+});
+
+$('#password-form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const form = ev.currentTarget;
+  const msg = $('#password-msg');
+  const password = form.elements.password.value;
+  if (password.length < 28) return say(msg, 'الباسورد لازم ٢٨ حرف على الأقل.', true);
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true;
+  say(msg, 'بنحفظ…');
+  try {
+    await api('owner/password', { method: 'POST', data: { username: state.ownerUsername, password } });
+    form.reset();
+    say(msg, 'الباسورد اتغير. استخدمه في الدخول الجاي.');
+  } catch (e) { fail(msg, e); }
+  finally { btn.disabled = false; }
 });
 
 // ---------- auth ----------

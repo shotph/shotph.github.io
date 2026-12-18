@@ -35,7 +35,8 @@ async function proxy(request, env, url) {
   // same-origin to us (the portal and admin pages) are rewritten to it; a real
   // cross-origin caller such as the gallery on github.io keeps its own Origin.
   const origin = headers.get('origin');
-  if (origin && origin === url.origin) headers.set('origin', originOf(env));
+  const firstParty = origin === url.origin || origin === 'https://shotph.github.io' || origin === 'https://www.shotph.github.io';
+  if (origin && firstParty) headers.set('origin', originOf(env));
   const referer = headers.get('referer');
   if (referer && referer.startsWith(url.origin + '/')) headers.set('referer', originOf(env) + referer.slice(url.origin.length));
   const init = { method: request.method, headers, redirect: 'manual' };
@@ -157,7 +158,8 @@ async function handleNew(request, env, url) {
               (SELECT COUNT(*) FROM order_assets WHERE kind='photo') AS photos,
               (SELECT COUNT(*) FROM job_sessions) AS uploads`
     ).first();
-    return json({ jobs: jobs.results || [], clients: clients.results || [], totals: totals || {}, kinds: KINDS });
+    const owner = await env.DB.prepare("SELECT username FROM users WHERE role='owner' ORDER BY created_at LIMIT 1").first();
+    return json({ jobs: jobs.results || [], clients: clients.results || [], totals: totals || {}, kinds: KINDS, ownerUsername: (owner && owner.username) || '' });
   }
 
   if (path === '/jobs' && method === 'POST') {
