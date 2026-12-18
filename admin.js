@@ -61,6 +61,7 @@ async function boot() {
     show('owner');
     render();
     loadStorage();
+    loadBookings();
   } catch (e) {
     saveToken('');
     show('login');
@@ -192,6 +193,57 @@ function renderJobs() {
     card.append(actions, list);
     box.append(card);
   }
+}
+
+async function loadBookings() {
+  const box = $('#bookings-list');
+  if (!box) return;
+  try {
+    const r = await newApi('bookings');
+    box.innerHTML = '';
+    if (!r.bookings.length) { box.append(mk('p', 'مفيش طلبات حجز لسه.', 'step-hint')); return; }
+    for (const b of r.bookings) {
+      const card = mk('article', undefined, 'job-card');
+      const head = mk('div', undefined, 'job-head');
+      const t = mk('div', undefined, 'job-title');
+      t.append(mk('h3', b.client_name));
+      const meta = mk('p', undefined, 'job-meta');
+      meta.append(mk('span', b.service || ''));
+      meta.append(mk('span', ' · '));
+      meta.append(mk('span', b.when_preferred || ''));
+      meta.append(mk('span', ' · '));
+      meta.append(mk('span', b.phone, 'code'));
+      t.append(meta);
+      head.append(t);
+      head.append(mk('span', b.status === 'new' ? 'جديد' : b.status === 'reviewed' ? 'اتشاف' : 'مقفول', b.status === 'new' ? 'chip warn' : 'chip ok'));
+      card.append(head);
+      if (b.details) card.append(mk('p', b.details, 'step-hint'));
+      const acts = mk('div', undefined, 'row-actions');
+      const digits = String(b.phone || '').replace(/\D/g, '');
+      if (digits) {
+        const wa = mk('a', 'واتساب', 'pill primary');
+        wa.href = 'https://wa.me/' + digits; wa.target = '_blank'; wa.rel = 'noopener';
+        acts.append(wa);
+        const tel = mk('a', 'اتصال', 'pill outline');
+        tel.href = 'tel:+' + digits;
+        acts.append(tel);
+      }
+      if (b.status === 'new') {
+        const seen = mk('button', 'اتشاف', 'pill outline');
+        seen.type = 'button';
+        seen.addEventListener('click', async () => { await newApi('bookings/' + b.id + '/status', { method: 'POST', data: { status: 'reviewed' } }); loadBookings(); });
+        acts.append(seen);
+      }
+      if (b.status !== 'closed') {
+        const done = mk('button', 'اقفل', 'pill outline');
+        done.type = 'button';
+        done.addEventListener('click', async () => { await newApi('bookings/' + b.id + '/status', { method: 'POST', data: { status: 'closed' } }); loadBookings(); });
+        acts.append(done);
+      }
+      card.append(acts);
+      box.append(card);
+    }
+  } catch (e) { box.innerHTML = ''; box.append(mk('p', errors[e.message] || e.message, 'message bad')); }
 }
 
 function counter(n, label) {

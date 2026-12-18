@@ -9,7 +9,7 @@
 <link rel="icon" href="/img/shot-logo.webp" type="image/webp">
 <link rel="stylesheet" href="/style.css?v=20261216v">
 <link rel="stylesheet" href="/portal.css?v=20261218b">
-<script type="module" src="/admin.js?v=20261218c"></script>
+<script type="module" src="/admin.js?v=20261218d"></script>
 </head>
 <body class="portal-shell">
 <a class="skip" href="#main">تخطّي للمحتوى</a>
@@ -139,6 +139,14 @@
         <button class="pill primary" type="submit">احفظ الباسورد</button>
         <p class="message" id="password-msg" role="status"></p>
       </form>
+    </section>
+
+    <section id="bookings-section">
+      <div class="section-title">
+        <div><p class="eyebrow" dir="ltr">BOOKING REQUESTS</p><h2>طلبات الحجز</h2></div>
+        <p class="step-hint">الطلبات اللي بتوصل من نموذج الحجز في الموقع.</p>
+      </div>
+      <div id="bookings-list" class="job-list"></div>
     </section>
 
     <section id="jobs-section">

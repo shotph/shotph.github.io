@@ -59,6 +59,41 @@ async function servePage(env, url, file) {
   return new Response(res.body, { status: res.status, headers });
 }
 
+const BOOKING_ORIGINS = new Set(['https://shotph.github.io', 'https://www.shotph.github.io']);
+
+function corsHeaders(request) {
+  const origin = request.headers.get('origin') || '';
+  const allow = BOOKING_ORIGINS.has(origin) ? origin : '';
+  return {
+    ...(allow ? { 'access-control-allow-origin': allow, vary: 'Origin' } : {}),
+    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-headers': 'content-type',
+    'access-control-max-age': '86400'
+  };
+}
+
+async function createBooking(request, env) {
+  const cors = corsHeaders(request);
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  const body = await request.json().catch(() => null);
+  if (!body) return json({ error: 'invalid' }, 400, cors);
+  const clean = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+  const name = clean(body.name, 90);
+  const phone = clean(body.phone, 32);
+  const service = clean(body.service, 40);
+  const date = clean(body.date, 10);
+  const notes = clean(body.notes, 1200);
+  if (name.length < 2 || phone.replace(/\D/g, '').length < 8 || !service || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return json({ error: 'invalid' }, 400, cors);
+  }
+  if (clean(body.website, 40)) return json({ ok: true }, 200, cors); // honeypot
+  const id = randHex(8).toUpperCase();
+  await env.DB.prepare(
+    "INSERT INTO bookings (id, created_at, service, client_name, phone, when_preferred, details, status) VALUES (?,?,?,?,?,?,?,'new')"
+  ).bind(id, Math.floor(Date.now() / 1000), service, name, phone, date, notes).run();
+  return json({ ok: true }, 200, cors);
+}
+
 async function requireOwner(request, env) {
   const auth = request.headers.get('Authorization') || '';
   if (!/^Bearer .+/.test(auth)) return false;
@@ -160,6 +195,21 @@ async function handleNew(request, env, url) {
     ).first();
     const owner = await env.DB.prepare("SELECT username FROM users WHERE role='owner' ORDER BY created_at LIMIT 1").first();
     return json({ jobs: jobs.results || [], clients: clients.results || [], totals: totals || {}, kinds: KINDS, ownerUsername: (owner && owner.username) || '' });
+  }
+
+  if (path === '/bookings' && method === 'GET') {
+    const rows = await env.DB.prepare(
+      'SELECT id, created_at, service, client_name, phone, when_preferred, details, status FROM bookings ORDER BY created_at DESC LIMIT 200'
+    ).all();
+    return json({ bookings: rows.results || [] });
+  }
+
+  if ((m = path.match(/^\/bookings\/([^/]+)\/status$/)) && method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const st = String(body.status || '');
+    if (!['new', 'reviewed', 'closed'].includes(st)) return bad('status');
+    await env.DB.prepare('UPDATE bookings SET status=? WHERE id=?').bind(st, m[1]).run();
+    return json({ ok: true });
   }
 
   if (path === '/jobs' && method === 'POST') {
@@ -301,6 +351,10 @@ export default {
       } catch (e) {
         return json({ error: 'server', diagnostic: String(e && e.message || e).slice(0, 200) }, 500);
       }
+    }
+
+    if (path === '/api/booking') {
+      if (request.method === 'POST' || request.method === 'OPTIONS') return createBooking(request, env);
     }
 
     if (path.startsWith('/api/')) return proxy(request, env, url);
